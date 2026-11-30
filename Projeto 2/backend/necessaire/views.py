@@ -3,7 +3,7 @@ from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from .models import ItemNecessaire
+from .models import ItemNecessaire, EmailMarketing
 from .serializers import ItemNecessaireSerializer
 
 
@@ -63,3 +63,13 @@ def api_item(request, item_id):
 
     serialized_item = ItemNecessaireSerializer(item)
     return Response(serialized_item.data)
+
+
+@api_view(['POST'])
+def api_email(request):
+    dados = request.data
+    email_marketing = EmailMarketing.objects.create(
+            nome=dados['nome'],
+            email=dados['email'],
+        )
+    return Response(status=status.HTTP_201_CREATED)
