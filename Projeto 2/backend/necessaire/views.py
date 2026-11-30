@@ -83,4 +83,17 @@ def api_email(request):
         serialized_emails = EmailMarketingSerializer(campos_ativos, many=True)
         return Response(serialized_emails.data)
 
+
+@api_view(['POST'])
+def api_promocional(request, email):
+    try:
+        email_marketing = EmailMarketing.objects.get(email=email)
+    except EmailMarketing.DoesNotExist:
+        raise Http404()
+
+    if request.method == 'POST':
+        email_marketing.ativo = False
+        email_marketing.save()
+        return Response(status=status.HTTP_200_OK)
+
     
