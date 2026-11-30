@@ -69,11 +69,18 @@ def api_item(request, item_id):
 def api_email(request):
     if request.method == 'POST':
         dados = request.data
-        email_marketing = EmailMarketing.objects.create(
-                nome=dados['nome'],
-                email=dados['email'],
-            )
-        return Response(status=status.HTTP_201_CREATED)
+        filtro_email = EmailMarketing.objects.filter(email=dados['email'])
+        if filtro_email.exists():
+            email_marketing = EmailMarketing.objects.get(email=dados['email'])
+            email_marketing.ativo = True
+            email_marketing.save()
+            return Response(status=status.HTTP_200_OK)
+        else:
+            EmailMarketing.objects.create(
+                    nome=dados['nome'],
+                    email=dados['email'],
+                )
+            return Response(status=status.HTTP_201_CREATED)
     if request.method == 'GET':
         campos_ativos = []
         emails = EmailMarketing.objects.all()
