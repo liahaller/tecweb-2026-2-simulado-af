@@ -1,0 +1,34 @@
+.cartao-categoria {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cartao-categoria:hover {
+  border-color: var(--rosa);
+  box-shadow: var(--sombra);
+}
+
+.cartao-categoria-cor {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  /* o anel rosa claro em volta da bolinha */
+  box-shadow: 0 0 0 5px var(--rosa-claro);
+}
+
+.cartao-categoria-nome {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.cartao-categoria-tipo {
+  font-size: 14px;
+  color: var(--texto-suave);
+}

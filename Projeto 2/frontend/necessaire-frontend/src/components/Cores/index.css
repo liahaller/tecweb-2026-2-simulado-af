@@ -1,0 +1,22 @@
+.cores {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.cores-bolinha {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--branco);
+  /* contorno fino para cores claras não sumirem no fundo branco */
+  box-shadow: 0 0 0 1px var(--borda);
+}
+
+.cores-texto {
+  margin-left: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texto-suave);
+}

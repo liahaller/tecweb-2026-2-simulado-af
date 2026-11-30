@@ -1,0 +1,60 @@
+/* Cores e fontes do design, usadas por todos os componentes */
+:root {
+  --rosa: #c2185b;
+  --rosa-escuro: #a3134c;
+  --rosa-claro: #fce4ec;
+  --rosa-fundo: #fff4f7;
+  --borda: #f6d6e1;
+  --texto: #3e1f2b;
+  --texto-suave: #7a5560;
+  --branco: #ffffff;
+  --sombra: 0 8px 24px rgba(194, 24, 91, 0.08);
+
+  --fonte-titulo: 'DM Serif Display', Georgia, serif;
+  --fonte-texto: 'Nunito', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--rosa-fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* O reset do Meyer tira o itálico e o negrito, então devolvemos aqui */
+em {
+  font-style: italic;
+}
+
+strong {
+  font-weight: 700;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 2px;
+}

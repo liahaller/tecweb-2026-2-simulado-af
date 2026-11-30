@@ -1,0 +1,133 @@
+.produto {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.produto-imagem {
+  padding: 40px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  background: var(--rosa-claro);
+  border-radius: 32px;
+}
+
+.produto-circulo {
+  width: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 14px solid var(--branco);
+  box-shadow: 0 16px 48px rgba(194, 24, 91, 0.15);
+}
+
+.produto-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.produto-detalhes {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.produto-nome {
+  margin-top: -12px;
+  font-family: var(--fonte-titulo);
+  font-size: 56px;
+  line-height: 1.1;
+}
+
+.produto-preco {
+  color: var(--rosa);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.produto-sem-preco {
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.produto-descricao {
+  color: var(--texto-suave);
+  font-size: 17px;
+  /* a descrição da Makeup API às vezes vem com quebras de linha */
+  white-space: pre-line;
+}
+
+.produto-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.produto-adicionar {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 999px;
+  background: var(--rosa);
+  color: var(--branco);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.produto-adicionar:hover {
+  background: var(--rosa-escuro);
+}
+
+.produto-loja {
+  padding: 16px 28px;
+  border: 2px solid var(--borda);
+  border-radius: 999px;
+  background: var(--branco);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.produto-loja:hover {
+  border-color: var(--rosa);
+}
+
+.produto-aviso {
+  padding: 14px 18px;
+  border: 1px dashed var(--borda);
+  border-radius: 16px;
+  background: var(--branco);
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+.produto-aviso strong {
+  color: var(--texto);
+}
+
+@media (max-width: 800px) {
+  .produto {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .produto-imagem {
+    padding: 20px;
+    aspect-ratio: auto;
+    height: 240px;
+  }
+
+  .produto-circulo {
+    width: auto;
+    height: 60%;
+    border-width: 10px;
+  }
+
+  .produto-nome {
+    font-size: 38px;
+  }
+}

@@ -1,0 +1,46 @@
+.seletor-status {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+}
+
+.seletor-status-opcao {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  font-weight: 800;
+  color: var(--texto);
+  transition: background-color 0.2s;
+}
+
+.seletor-status-opcao:hover {
+  background: var(--rosa-fundo);
+}
+
+.seletor-status-opcao-ativa,
+.seletor-status-opcao-ativa:hover {
+  background: var(--rosa);
+  color: var(--branco);
+}
+
+.seletor-status-contagem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--rosa-claro);
+  color: var(--rosa);
+  font-size: 12px;
+}
+
+.seletor-status-opcao-ativa .seletor-status-contagem {
+  background: var(--branco);
+}

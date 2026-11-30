@@ -1,0 +1,36 @@
+.necessaire-titulo {
+  margin-bottom: 8px;
+  font-family: var(--fonte-titulo);
+  font-size: 48px;
+  line-height: 1.1;
+}
+
+.necessaire-titulo em {
+  color: var(--rosa);
+}
+
+.necessaire-texto {
+  margin-bottom: 24px;
+  color: var(--texto-suave);
+}
+
+.grade-necessaire {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+@media (max-width: 640px) {
+  .necessaire-titulo {
+    font-size: 36px;
+  }
+
+  .grade-necessaire {
+    grid-template-columns: 1fr;
+  }
+}
+
+.necessaire-vazia {
+  margin-top: 24px;
+}

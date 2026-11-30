@@ -1,0 +1,15 @@
+.selo {
+  padding: 6px 14px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--branco);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--texto);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.selo:hover {
+  border-color: var(--rosa);
+  color: var(--rosa);
+}

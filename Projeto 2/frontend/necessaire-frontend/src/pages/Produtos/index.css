@@ -1,0 +1,76 @@
+.produtos-titulo {
+  margin-bottom: 24px;
+  font-family: var(--fonte-titulo);
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+}
+
+.filtro {
+  display: flex;
+  flex: 1 1 160px;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.filtro input,
+.filtro select {
+  padding: 10px 14px;
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+  background: var(--branco);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.filtro input:focus,
+.filtro select:focus {
+  outline: none;
+  border-color: var(--rosa);
+}
+
+.filtros-botao {
+  padding: 11px 24px;
+  border: none;
+  border-radius: 999px;
+  background: var(--rosa);
+  color: var(--branco);
+  font-weight: 800;
+}
+
+.filtros-botao:hover {
+  background: var(--rosa-escuro);
+}
+
+.filtros-limpar {
+  padding: 11px 12px;
+  border: none;
+  background: none;
+  color: var(--rosa);
+  font-weight: 800;
+}
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .produtos-titulo {
+    font-size: 34px;
+  }
+}

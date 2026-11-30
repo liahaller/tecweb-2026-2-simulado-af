@@ -1,0 +1,11 @@
+.bread-crumb {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+.bread-crumb a {
+  color: var(--rosa);
+  font-weight: 700;
+  text-decoration: underline;
+}

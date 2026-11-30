@@ -1,0 +1,25 @@
+.estrelas {
+  display: flex;
+  gap: 2px;
+  font-size: 18px;
+}
+
+.estrela {
+  color: var(--borda);
+}
+
+.estrela-preenchida {
+  color: var(--rosa);
+}
+
+.estrelas-editaveis {
+  gap: 8px;
+  font-size: 30px;
+}
+
+.estrelas-editaveis .estrela {
+  padding: 0;
+  border: none;
+  background: none;
+  line-height: 1;
+}

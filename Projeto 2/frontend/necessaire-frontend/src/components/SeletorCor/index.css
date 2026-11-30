@@ -1,0 +1,28 @@
+.seletor-cor-rotulo {
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.seletor-cor-nome {
+  color: var(--rosa);
+  font-weight: 600;
+}
+
+.seletor-cor-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seletor-cor-opcao {
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--branco);
+  border-radius: 50%;
+  /* contorno fino para cores claras não sumirem no fundo branco */
+  box-shadow: 0 0 0 1px var(--borda);
+}
+
+.seletor-cor-opcao-ativa {
+  box-shadow: 0 0 0 3px var(--rosa);
+}
