@@ -4,7 +4,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 from .models import ItemNecessaire, EmailMarketing
-from .serializers import ItemNecessaireSerializer
+from .serializers import ItemNecessaireSerializer, EmailMarketingSerializer
 
 
 @api_view(['GET', 'POST'])
@@ -65,11 +65,22 @@ def api_item(request, item_id):
     return Response(serialized_item.data)
 
 
-@api_view(['POST'])
+@api_view(['POST', 'GET'])
 def api_email(request):
-    dados = request.data
-    email_marketing = EmailMarketing.objects.create(
-            nome=dados['nome'],
-            email=dados['email'],
-        )
-    return Response(status=status.HTTP_201_CREATED)
+    if request.method == 'POST':
+        dados = request.data
+        email_marketing = EmailMarketing.objects.create(
+                nome=dados['nome'],
+                email=dados['email'],
+            )
+        return Response(status=status.HTTP_201_CREATED)
+    if request.method == 'GET':
+        campos_ativos = []
+        emails = EmailMarketing.objects.all()
+        for email in emails:
+            if email.ativo:
+                campos_ativos.append(email)
+        serialized_emails = EmailMarketingSerializer(campos_ativos, many=True)
+        return Response(serialized_emails.data)
+
+    
