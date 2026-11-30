@@ -6,6 +6,8 @@ import Selo from '../../components/Selo'
 import './index.css'
 
 export default function Inicio() {
+    const [nome, setNome] = useState('')
+    const [email, setEmail] = useState('')
     const [busca, setBusca] = useState('')
     const navigate = useNavigate()
 
@@ -14,8 +16,39 @@ export default function Inicio() {
         navigate(`/produtos?nome=${encodeURIComponent(busca)}`)
     }
 
+    function enviarCadastro(event) {
+        event.preventDefault()
+    }
+
     return (
         <>
+            <section className='hero'>
+                <h1 className='hero-titulo'>
+                    Faça seu cadastro
+                </h1>
+                <p className='hero-texto'>
+                    Faça seu cadastro e receba emails promocionais!
+                </p>
+                <form className='hero-busca' onSubmit={enviarCadastro}>
+                    <h3 className='hero-texto'>Nome</h3>
+                    <input
+                        type='text'
+                        className='hero-input'
+                        placeholder='Digite seu nome'
+                        value={nome}
+                        onChange={(event) => setNome(event.target.value)}
+                    />
+                    <h3 className='hero-texto'>Email</h3>
+                    <input
+                        type='text'
+                        className='hero-input'
+                        placeholder='Digite seu email'
+                        value={email}
+                        onChange={(event) => setEmail(event.target.value)}
+                    />
+                    <button type='submit' className='hero-botao'>Criar conta</button>
+                </form>
+            </section>
             <section className='hero'>
                 <h1 className='hero-titulo'>
                     Sua necessaire, <em>organizadinha.</em>
