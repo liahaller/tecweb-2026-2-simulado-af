@@ -7,6 +7,7 @@ import './index.css'
 import axios from 'axios'
 
 export default function Inicio() {
+    const [aviso, setAviso] = useState('')
     const [nome, setNome] = useState('')
     const [email, setEmail] = useState('')
     const [busca, setBusca] = useState('')
@@ -24,6 +25,7 @@ export default function Inicio() {
             .then(() => {
                 setEmail('')
                 setNome('')
+                setAviso('Cadastro realizado com sucesso! :)')
                 console.log("Email cadastrado com sucesso")
             }
             )
@@ -57,6 +59,7 @@ export default function Inicio() {
                     />
                     <button type='submit' className='hero-botao'>Criar conta</button>
                 </form>
+                {aviso && <h2 className='hero-texto'>{aviso}</h2>}
             </section>
             <section className='hero'>
                 <h1 className='hero-titulo'>
