@@ -7,6 +7,7 @@ import './index.css'
 import axios from 'axios'
 
 export default function Inicio() {
+    const [ativo, setAtivo] = useState(false)
     const [aviso, setAviso] = useState('')
     const [nome, setNome] = useState('')
     const [email, setEmail] = useState('')
@@ -20,15 +21,27 @@ export default function Inicio() {
 
     function enviarCadastro(event) {
         event.preventDefault()
-        axios
-            .post(`${API}/api/emails/`, {nome:nome, email:email})
-            .then(() => {
-                setEmail('')
-                setNome('')
-                setAviso('Cadastro realizado com sucesso! :)')
-                console.log("Email cadastrado com sucesso")
-            }
-            )
+        if (ativo === true) {
+            axios
+                .post(`${API}/api/emails/${email}/`, {email:email})
+                .then(() => {
+                    setEmail('')
+                    setNome('')
+                    setAtivo(false)
+                    setAviso('Cadastro realizado com sucesso! Você não receberá mais mensagens promocionais')
+                })
+        }
+        else {
+            axios
+                .post(`${API}/api/emails/`, {nome:nome, email:email})
+                .then(() => {
+                    setEmail('')
+                    setNome('')
+                    setAtivo(false)
+                    setAviso('Cadastro realizado com sucesso! :)')
+                    console.log("Email cadastrado com sucesso")
+                })
+        }
     }
 
     return (
@@ -41,22 +54,31 @@ export default function Inicio() {
                     Faça seu cadastro e receba emails promocionais!
                 </p>
                 <form className='hero-busca' onSubmit={enviarCadastro}>
-                    <h3 className='hero-texto'>Nome</h3>
-                    <input
-                        type='text'
-                        className='hero-input'
-                        placeholder='Digite seu nome'
-                        value={nome}
-                        onChange={(event) => setNome(event.target.value)}
-                    />
-                    <h3 className='hero-texto'>Email</h3>
-                    <input
-                        type='text'
-                        className='hero-input'
-                        placeholder='Digite seu email'
-                        value={email}
-                        onChange={(event) => setEmail(event.target.value)}
-                    />
+                    <label className='hero-texto'>Nome
+                        <input
+                            type='text'
+                            className='hero-input'
+                            placeholder='Digite seu nome'
+                            value={nome}
+                            onChange={(event) => setNome(event.target.value)}
+                        />
+                    </label>
+                    <label className='hero-texto'>Email
+                        <input
+                            type='text'
+                            className='hero-input'
+                            placeholder='Digite seu email'
+                            value={email}
+                            onChange={(event) => setEmail(event.target.value)}
+                        />
+                    </label>
+                    <label className='hero-texto'>Parar de receber mensagens promocionais
+                        <input
+                            type='checkbox'
+                            checked={ativo}
+                            onChange={(event) => setAtivo(event.target.checked)}
+                        />
+                    </label>
                     <button type='submit' className='hero-botao'>Criar conta</button>
                 </form>
                 {aviso && <h2 className='hero-texto'>{aviso}</h2>}
