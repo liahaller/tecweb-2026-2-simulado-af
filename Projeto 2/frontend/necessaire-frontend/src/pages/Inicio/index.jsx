@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { CATEGORIAS, SELOS } from '../../utilidades'
+import { API, CATEGORIAS, SELOS } from '../../utilidades'
 import CartaoCategoria from '../../components/CartaoCategoria'
 import Selo from '../../components/Selo'
 import './index.css'
+import axios from 'axios'
 
 export default function Inicio() {
     const [nome, setNome] = useState('')
@@ -18,6 +19,14 @@ export default function Inicio() {
 
     function enviarCadastro(event) {
         event.preventDefault()
+        axios
+            .post(`${API}/api/emails/`, {nome:nome, email:email})
+            .then(() => {
+                setEmail('')
+                setNome('')
+                console.log("Email cadastrado com sucesso")
+            }
+            )
     }
 
     return (
